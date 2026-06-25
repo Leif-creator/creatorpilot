@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorPilot – Steuern & Gewerbe als Creator, endlich klar.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:#051a18; color:#e8f3f0; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  .ms { font-family:'Material Symbols Outlined'; font-weight:400; font-style:normal; line-height:1; display:inline-block; -webkit-font-feature-settings:'liga'; }
+  @keyframes cp-floatA { 0%,100%{ transform:translateY(0) rotateX(6deg) rotateY(-13deg); } 50%{ transform:translateY(-18px) rotateX(6deg) rotateY(-13deg); } }
+  @keyframes cp-floatB { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+  @keyframes cp-floatC { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(12px); } }
+  @keyframes cp-pulse { 0%,100%{ opacity:.55; } 50%{ opacity:.85; } }
+  @keyframes cp-drift { 0%{ transform:translateY(0) translateX(0); opacity:0; } 10%{ opacity:.7; } 90%{ opacity:.7; } 100%{ transform:translateY(-120px) translateX(20px); opacity:0; } }
+  @keyframes cp-bob { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(8px); } }
+  @keyframes cp-spin { from{ transform:rotate(0); } to{ transform:rotate(360deg); } }
+
+  /* hover states (replaces the design-component style-hover attributes) */
+  .cp-hover-coral:hover { transform:translateY(-3px) !important; box-shadow:0 20px 42px rgba(254,126,79,.5) !important; }
+  .cp-hover-ghost:hover { background:rgba(255,255,255,.12) !important; }
+  .cp-hover-free:hover { background:#e2ebe8 !important; }
+  .cp-hover-lift2:hover { transform:translateY(-2px) !important; }
+  .cp-hover-lift3:hover { transform:translateY(-3px) !important; }
+  .nav-link:hover { color:#eafff6 !important; }
+
+  /* billing toggle */
+  .bill-btn { border:none; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14px; padding:10px 20px; border-radius:999px; transition:all .25s; display:inline-flex; align-items:center; gap:6px; }
+  .bill-btn.active { background:#006269; color:#fff; box-shadow:0 6px 16px rgba(0,98,105,.28); }
+  .bill-btn.idle { background:transparent; color:#5a6664; }
+
+  /* responsive: collapse two-column grids and hide nav links under 860px */
+  @media (max-width:860px){
+    #navLinks { display:none !important; }
+    #heroGrid { grid-template-columns:1fr !important; }
+    #netzwerkGrid { grid-template-columns:1fr !important; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div style="position:relative; width:100%; overflow-x:clip;">
+
+<!-- ===== NAV ===== -->
+<nav id="nav" style="position:fixed; top:0; left:0; width:100%; z-index:100; transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 clamp(20px,4vw,48px); height:clamp(64px,8vh,80px); display:flex; align-items:center; justify-content:space-between;">
+    <a href="#top" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+      <span style="width:34px; height:34px; border-radius:10px; background:linear-gradient(140deg,#00a896,#006269); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,168,150,.35);">
+        <span class="ms" style="font-size:21px; color:#fff;">navigation</span>
+      </span>
+      <span style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:19px; letter-spacing:-.02em; color:#eafff6;">CreatorPilot</span>
+    </a>
+    <div id="navLinks" style="display:flex; align-items:center; gap:34px;">
+      <a class="nav-link" href="#how" style="font-size:15px; color:#bfe0d8; text-decoration:none; transition:color .2s;">So funktioniert's</a>
+      <a class="nav-link" href="#why" style="font-size:15px; color:#bfe0d8; text-decoration:none; transition:color .2s;">Warum</a>
+      <a class="nav-link" href="#pricing" style="font-size:15px; color:#bfe0d8; text-decoration:none; transition:color .2s;">Preise</a>
+      <a class="nav-link" href="#faq" style="font-size:15px; color:#bfe0d8; text-decoration:none; transition:color .2s;">FAQ</a>
+    </div>
+    <a href="#pricing" style="background:linear-gradient(135deg,#ff9b6a,#fe7e4f); color:#fff; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14px; padding:11px 22px; border-radius:999px; text-decoration:none; box-shadow:0 8px 22px rgba(254,126,79,.38); white-space:nowrap;">Kostenlos starten</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="top" style="position:relative; min-height:100vh; padding:clamp(110px,16vh,170px) clamp(20px,4vw,48px) clamp(60px,9vh,110px); background:radial-gradient(1200px 700px at 78% 18%, rgba(0,168,150,.22), transparent 60%), radial-gradient(900px 600px at 10% 90%, rgba(254,126,79,.12), transparent 55%), linear-gradient(180deg,#04201d 0%, #051a18 55%, #061f1c 100%); overflow:hidden;">
+  <div id="heroParticles" style="position:absolute; inset:0; pointer-events:none;"></div>
+  <div style="position:absolute; width:520px; height:520px; right:-80px; top:6%; border-radius:50%; background:radial-gradient(circle, rgba(0,168,150,.32), transparent 65%); filter:blur(40px); animation:cp-pulse 7s ease-in-out infinite; pointer-events:none;"></div>
+
+  <div id="heroGrid" style="position:relative; max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px,5vw,72px); align-items:center; z-index:2;">
+    <div id="heroCopy">
+      <div style="display:inline-flex; align-items:center; gap:9px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); padding:8px 16px; border-radius:999px; backdrop-filter:blur(8px); margin-bottom:28px;">
+        <span class="ms" style="font-size:18px; color:#3fd9c0;">verified</span>
+        <span style="font-size:13px; font-weight:500; color:#cdebe3; letter-spacing:.01em;">Von Steuerberatern geprüft · 5.000+ Creator</span>
+      </div>
+      <h1 style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(38px,6vw,72px); line-height:1.04; letter-spacing:-.025em; margin:0 0 24px; color:#f3fbf8;">
+        Steuern &amp; Gewerbe<br>als Creator –<br><span style="position:relative; background:linear-gradient(120deg,#3fd9c0,#00a896); -webkit-background-clip:text; background-clip:text; color:transparent;">endlich klar.</span>
+      </h1>
+      <p style="font-size:clamp(16px,1.4vw,20px); line-height:1.6; color:#a8cbc3; max-width:520px; margin:0 0 36px;">
+        Dein persönlicher Fahrplan durch den Finanz-Dschungel – einfach, sicher und speziell für Creator. Schluss mit der Angst vorm Finanzamt.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-bottom:34px;">
+        <a class="cp-hover-coral" href="#pricing" style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#ff9b6a,#fe7e4f); color:#fff; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:16px; padding:16px 30px; border-radius:999px; text-decoration:none; box-shadow:0 14px 34px rgba(254,126,79,.4); transition:transform .25s, box-shadow .25s;">
+          Kostenlos starten <span class="ms" style="font-size:19px;">arrow_forward</span>
+        </a>
+        <a class="cp-hover-ghost" href="#how" style="display:inline-flex; align-items:center; gap:9px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); color:#e8f3f0; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:16px; padding:16px 28px; border-radius:999px; text-decoration:none; backdrop-filter:blur(8px); transition:background .25s;">
+          So funktioniert's <span class="ms" style="font-size:19px; animation:cp-bob 1.8s ease-in-out infinite;">arrow_downward</span>
+        </a>
+      </div>
+      <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:7px; font-size:13.5px; color:#9fc4bc;"><span class="ms" style="font-size:18px; color:#3fd9c0;">lock</span> Daten in Deutschland gehostet</div>
+        <div style="display:flex; align-items:center; gap:7px; font-size:13.5px; color:#9fc4bc;"><span class="ms" style="font-size:18px; color:#3fd9c0;">bolt</span> In 2 Minuten startklar</div>
+      </div>
+    </div>
+
+    <!-- Hero 3D phone -->
+    <div style="position:relative; display:flex; justify-content:center; perspective:1400px;">
+      <div style="position:absolute; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle, rgba(0,168,150,.4), transparent 62%); filter:blur(30px); animation:cp-pulse 6s ease-in-out infinite;"></div>
+      <div style="position:relative; width:clamp(248px,24vw,310px); aspect-ratio:706/1528; border-radius:42px; background:linear-gradient(150deg,#0c302c,#06201d); padding:11px; box-shadow:0 50px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 1px rgba(255,255,255,.04); transform-style:preserve-3d; animation:cp-floatA 7s ease-in-out infinite;">
+        <div style="position:absolute; top:13px; left:50%; transform:translateX(-50%); width:34%; height:22px; background:#06201d; border-radius:0 0 14px 14px; z-index:3;"></div>
+        <div style="width:100%; height:100%; border-radius:32px; overflow:hidden; background:#f4f8f6;">
+          <img src="assets/dashboard.png" alt="CreatorPilot Dashboard" style="width:100%; height:100%; object-fit:cover; object-position:top;">
+        </div>
+      </div>
+      <!-- floating glass cards -->
+      <div style="position:absolute; top:14%; left:-6%; display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.92); padding:13px 16px; border-radius:18px; box-shadow:0 22px 44px rgba(0,0,0,.28); animation:cp-floatB 5s ease-in-out infinite;">
+        <span style="width:36px; height:36px; border-radius:10px; background:#ffe2d6; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:20px; color:#e15a2b;">notifications_active</span></span>
+        <div><div style="font-size:11px; color:#7a8a86;">Frist rückt näher</div><div style="font-size:13.5px; font-weight:700; color:#0b1c30; font-family:'Plus Jakarta Sans';">Umsatzsteuer</div></div>
+      </div>
+      <div style="position:absolute; bottom:16%; right:-7%; display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.92); padding:13px 16px; border-radius:18px; box-shadow:0 22px 44px rgba(0,0,0,.28); animation:cp-floatC 6s ease-in-out infinite .6s;">
+        <span style="width:36px; height:36px; border-radius:10px; background:#d4f3ec; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:20px; color:#0a7a68;">check_circle</span></span>
+        <div><div style="font-size:11px; color:#7a8a86;">Erledigt</div><div style="font-size:13.5px; font-weight:700; color:#0b1c30; font-family:'Plus Jakarta Sans';">Gewerbe angemeldet</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:26px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:7px; color:#6f9a91; z-index:2;">
+    <span style="font-size:11px; letter-spacing:.22em; text-transform:uppercase;">Scroll</span>
+    <span class="ms" style="font-size:20px; animation:cp-bob 1.8s ease-in-out infinite;">keyboard_arrow_down</span>
+  </div>
+</section>
+
+<!-- ===== PINNED 3D SEQUENCE ===== -->
+<section id="how" style="position:relative; height:560vh; background:linear-gradient(180deg,#061f1c 0%, #04201d 50%, #051a18 100%);">
+  <div id="seqStage" style="position:sticky; top:0; height:100vh; overflow:hidden;">
+    <div id="seqParticles" style="position:absolute; inset:0; pointer-events:none;"></div>
+    <!-- eyebrow -->
+    <div style="position:absolute; top:clamp(28px,6vh,64px); left:50%; transform:translateX(-50%); text-align:center; z-index:5; width:92%;">
+      <div style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#3fd9c0; font-weight:600; margin-bottom:10px;">So funktioniert's</div>
+      <h2 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(22px,3vw,38px); letter-spacing:-.02em; margin:0; color:#f1faf7;">Von der Frage zum Fahrplan.</h2>
+    </div>
+
+    <!-- glow -->
+    <div id="seqGlow" style="position:absolute; top:50%; left:50%; width:min(70vw,640px); height:min(70vw,640px); border-radius:50%; background:radial-gradient(circle, rgba(0,168,150,.4), rgba(0,168,150,.05) 55%, transparent 70%); filter:blur(20px); transform:translate(-50%,-50%); pointer-events:none;"></div>
+
+    <!-- phone -->
+    <div id="seqPhoneWrap" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); perspective:1500px; z-index:4;">
+      <div id="seqPhone" style="position:relative; width:clamp(228px,23vw,300px); aspect-ratio:706/1528; border-radius:42px; background:linear-gradient(150deg,#0e3833,#06201d); padding:11px; box-shadow:0 60px 100px -28px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.07); transform-style:preserve-3d; will-change:transform;">
+        <div style="position:absolute; top:13px; left:50%; transform:translateX(-50%); width:34%; height:22px; background:#06201d; border-radius:0 0 14px 14px; z-index:6;"></div>
+        <div style="position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:#f4f8f6;">
+          <img data-screen src="assets/diagnose.png" alt="Diagnose-Screen" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:1; transition:opacity .55s ease, transform .55s ease;">
+          <img data-screen src="assets/fahrplan.png" alt="Fahrplan-Screen" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .55s ease, transform .55s ease;">
+          <img data-screen src="assets/chat.png" alt="Frag-mich-Chat" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .55s ease, transform .55s ease;">
+          <img data-screen src="assets/kalender.png" alt="Steuer-Kalender" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .55s ease, transform .55s ease;">
+          <img data-screen src="assets/tracker.png" alt="Einnahmen-Tracker" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .55s ease, transform .55s ease;">
+        </div>
+      </div>
+    </div>
+
+    <!-- text panels -->
+    <div data-panel style="position:absolute; opacity:1; transition:opacity .5s ease, transform .5s ease; z-index:5;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;"><span style="width:42px; height:42px; border-radius:13px; background:rgba(0,168,150,.16); border:1px solid rgba(63,217,192,.3); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:23px; color:#3fd9c0;">quiz</span></span><span style="font-size:13px; font-weight:600; letter-spacing:.16em; color:#3fd9c0;">SCHRITT 01</span></div>
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(24px,2.6vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; color:#f3fbf8;">Beantworte ein paar Fragen.</h3>
+      <p style="font-size:clamp(15px,1.2vw,18px); line-height:1.6; color:#a8cbc3; margin:0;">Erzähl uns, auf welchen Plattformen du aktiv bist und wie du verdienst. In zwei Minuten kennt CreatorPilot deine Situation.</p>
+    </div>
+    <div data-panel style="position:absolute; opacity:0; transition:opacity .5s ease, transform .5s ease; z-index:5;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;"><span style="width:42px; height:42px; border-radius:13px; background:rgba(0,168,150,.16); border:1px solid rgba(63,217,192,.3); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:23px; color:#3fd9c0;">route</span></span><span style="font-size:13px; font-weight:600; letter-spacing:.16em; color:#3fd9c0;">SCHRITT 02</span></div>
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(24px,2.6vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; color:#f3fbf8;">Bekomme deinen persönlichen Plan.</h3>
+      <p style="font-size:clamp(15px,1.2vw,18px); line-height:1.6; color:#a8cbc3; margin:0;">Aus deinen Antworten wird ein klarer Schritt-für-Schritt-Fahrplan – von der Gewerbeanmeldung bis zur ersten Steuererklärung.</p>
+    </div>
+    <div data-panel style="position:absolute; opacity:0; transition:opacity .5s ease, transform .5s ease; z-index:5;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;"><span style="width:42px; height:42px; border-radius:13px; background:rgba(0,168,150,.16); border:1px solid rgba(63,217,192,.3); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:23px; color:#3fd9c0;">forum</span></span><span style="font-size:13px; font-weight:600; letter-spacing:.16em; color:#3fd9c0;">SCHRITT 03</span></div>
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(24px,2.6vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; color:#f3fbf8;">Stell deine Fragen, mit Quelle.</h3>
+      <p style="font-size:clamp(15px,1.2vw,18px); line-height:1.6; color:#a8cbc3; margin:0;">Der KI-Chat beantwortet deine Steuer- und Gewerbefragen verständlich – und nennt dir immer die Quelle dazu.</p>
+    </div>
+    <div data-panel style="position:absolute; opacity:0; transition:opacity .5s ease, transform .5s ease; z-index:5;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;"><span style="width:42px; height:42px; border-radius:13px; background:rgba(0,168,150,.16); border:1px solid rgba(63,217,192,.3); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:23px; color:#3fd9c0;">event_available</span></span><span style="font-size:13px; font-weight:600; letter-spacing:.16em; color:#3fd9c0;">SCHRITT 04</span></div>
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(24px,2.6vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; color:#f3fbf8;">Verpasse keine Frist mehr.</h3>
+      <p style="font-size:clamp(15px,1.2vw,18px); line-height:1.6; color:#a8cbc3; margin:0;">Umsatzsteuer-Voranmeldung, Einkommensteuer &amp; Co. – CreatorPilot erinnert dich rechtzeitig an jede Frist.</p>
+    </div>
+    <div data-panel style="position:absolute; opacity:0; transition:opacity .5s ease, transform .5s ease; z-index:5;">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;"><span style="width:42px; height:42px; border-radius:13px; background:rgba(0,168,150,.16); border:1px solid rgba(63,217,192,.3); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:23px; color:#3fd9c0;">savings</span></span><span style="font-size:13px; font-weight:600; letter-spacing:.16em; color:#3fd9c0;">SCHRITT 05</span></div>
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(24px,2.6vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 14px; color:#f3fbf8;">Wisse, was du zurücklegen musst.</h3>
+      <p style="font-size:clamp(15px,1.2vw,18px); line-height:1.6; color:#a8cbc3; margin:0;">Trag deine Einnahmen ein und sieh sofort, wie viel du fürs Finanzamt zurücklegen solltest. Keine bösen Überraschungen.</p>
+    </div>
+
+    <!-- progress rail -->
+    <div id="rail" style="position:absolute; right:clamp(16px,3vw,46px); top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:14px; z-index:6;">
+      <div data-dot style="display:flex; align-items:center; gap:10px;"><span style="width:9px; height:9px; border-radius:50%; background:#3fd9c0; transition:all .4s; box-shadow:0 0 12px rgba(63,217,192,.7);"></span></div>
+      <div data-dot style="display:flex; align-items:center; gap:10px;"><span style="width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); transition:all .4s;"></span></div>
+      <div data-dot style="display:flex; align-items:center; gap:10px;"><span style="width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); transition:all .4s;"></span></div>
+      <div data-dot style="display:flex; align-items:center; gap:10px;"><span style="width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); transition:all .4s;"></span></div>
+      <div data-dot style="display:flex; align-items:center; gap:10px;"><span style="width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.22); transition:all .4s;"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY / TRUST ===== -->
+<section id="why" style="position:relative; background:#f8f9ff; color:#0b1c30; padding:clamp(72px,11vh,128px) clamp(20px,4vw,48px);">
+  <div style="max-width:1180px; margin:0 auto;">
+    <div style="text-align:center; max-width:680px; margin:0 auto clamp(44px,6vh,72px);">
+      <div style="font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#006269; font-weight:600; margin-bottom:14px;">Warum CreatorPilot</div>
+      <h2 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(28px,4vw,46px); line-height:1.12; letter-spacing:-.025em; margin:0 0 16px;">Vertrauen, das im Detail steckt.</h2>
+      <p style="font-size:clamp(16px,1.3vw,19px); line-height:1.6; color:#4a5658; margin:0;">Finanzen sind Vertrauenssache. Deshalb bauen wir CreatorPilot so, dass du dich darauf verlassen kannst.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;">
+      <div style="background:#fff; border:1px solid #e9eef4; border-radius:24px; padding:34px 30px; box-shadow:0 24px 50px -28px rgba(11,28,48,.18);">
+        <span style="width:54px; height:54px; border-radius:16px; background:#e0f3ee; display:flex; align-items:center; justify-content:center; margin-bottom:22px;"><span class="ms" style="font-size:28px; color:#006269;">verified_user</span></span>
+        <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:21px; margin:0 0 11px; letter-spacing:-.01em;">Von Steuerberatern geprüft</h3>
+        <p style="font-size:15.5px; line-height:1.6; color:#4a5658; margin:0;">Alle Inhalte werden von echten Steuerberatern fachlich geprüft. Keine Halbwahrheiten aus Foren – nur belastbare Infos mit Quelle.</p>
+      </div>
+      <div style="background:#fff; border:1px solid #e9eef4; border-radius:24px; padding:34px 30px; box-shadow:0 24px 50px -28px rgba(11,28,48,.18);">
+        <span style="width:54px; height:54px; border-radius:16px; background:#ffe9df; display:flex; align-items:center; justify-content:center; margin-bottom:22px;"><span class="ms" style="font-size:28px; color:#e15a2b;">interests</span></span>
+        <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:21px; margin:0 0 11px; letter-spacing:-.01em;">Speziell für Creator</h3>
+        <p style="font-size:15.5px; line-height:1.6; color:#4a5658; margin:0;">PR-Samples, Affiliate, Twitch-Subs, YouTube-Auszahlungen – wir kennen genau die Fälle, die dich betreffen. Nicht den Standard-Mittelständler.</p>
+      </div>
+      <div style="background:#fff; border:1px solid #e9eef4; border-radius:24px; padding:34px 30px; box-shadow:0 24px 50px -28px rgba(11,28,48,.18);">
+        <span style="width:54px; height:54px; border-radius:16px; background:#e0f3ee; display:flex; align-items:center; justify-content:center; margin-bottom:22px;"><span class="ms" style="font-size:28px; color:#006269;">auto_awesome</span></span>
+        <h3 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:21px; margin:0 0 11px; letter-spacing:-.01em;">Endlich verständlich</h3>
+        <p style="font-size:15.5px; line-height:1.6; color:#4a5658; margin:0;">Schluss mit Amtsdeutsch. Wir erklären Steuern so, dass du sie wirklich verstehst – ohne BWL-Studium und ohne Kopfschmerzen.</p>
+      </div>
+    </div>
+    <div style="margin-top:clamp(40px,5vh,64px); display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(28px,5vw,72px); padding-top:clamp(36px,5vh,56px); border-top:1px solid #e6ebf1;">
+      <div style="text-align:center;"><div style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(30px,3.4vw,42px); color:#006269; letter-spacing:-.02em;">5.000+</div><div style="font-size:14px; color:#6b7878; margin-top:4px;">aktive Creator</div></div>
+      <div style="text-align:center;"><div style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(30px,3.4vw,42px); color:#006269; letter-spacing:-.02em;">4,8★</div><div style="font-size:14px; color:#6b7878; margin-top:4px;">Ø Bewertung</div></div>
+      <div style="text-align:center;"><div style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(30px,3.4vw,42px); color:#006269; letter-spacing:-.02em;">120+</div><div style="font-size:14px; color:#6b7878; margin-top:4px;">geprüfte Artikel</div></div>
+      <div style="text-align:center;"><div style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(30px,3.4vw,42px); color:#006269; letter-spacing:-.02em;">2 Min.</div><div style="font-size:14px; color:#6b7878; margin-top:4px;">bis zum Fahrplan</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" style="position:relative; background:#eef3f1; color:#0b1c30; padding:clamp(72px,11vh,128px) clamp(20px,4vw,48px);">
+  <div style="max-width:1040px; margin:0 auto;">
+    <div style="text-align:center; max-width:640px; margin:0 auto clamp(34px,4vh,48px);">
+      <div style="font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#006269; font-weight:600; margin-bottom:14px;">Preise</div>
+      <h2 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(28px,4vw,46px); line-height:1.12; letter-spacing:-.025em; margin:0 0 16px;">Starte gratis. Upgrade, wenn du mehr willst.</h2>
+      <p style="font-size:clamp(16px,1.3vw,19px); line-height:1.6; color:#4a5658; margin:0;">Keine versteckten Kosten. Jederzeit kündbar.</p>
+    </div>
+    <!-- billing toggle -->
+    <div style="display:flex; justify-content:center; margin-bottom:clamp(32px,4vh,48px);">
+      <div style="display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #dde5e2; border-radius:999px; padding:5px;">
+        <button id="btnMonthly" class="bill-btn active">Monatlich</button>
+        <button id="btnYearly" class="bill-btn idle">Jährlich <span style="font-size:11px; opacity:.85;">–20%</span></button>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; align-items:stretch;">
+      <!-- Gratis -->
+      <div style="background:#fff; border:1px solid #e3eae7; border-radius:26px; padding:36px 32px; display:flex; flex-direction:column;">
+        <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; margin-bottom:6px;">Gratis</div>
+        <div style="font-size:14.5px; color:#6b7878; margin-bottom:22px;">Für den Einstieg & alle Basics.</div>
+        <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:26px;"><span style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:46px; letter-spacing:-.02em;">0&nbsp;€</span><span style="font-size:15px; color:#6b7878;">für immer</span></div>
+        <a class="cp-hover-free" href="#" style="display:block; text-align:center; background:#eef3f1; color:#0b4a44; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:15px; padding:14px; border-radius:14px; text-decoration:none; margin-bottom:28px; border:1px solid #dde5e2; transition:background .2s;">Kostenlos starten</a>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:11px; font-size:15px; color:#3a4644;"><span class="ms" style="font-size:20px; color:#006269;">check_circle</span> Diagnose &amp; persönlicher Fahrplan</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#3a4644;"><span class="ms" style="font-size:20px; color:#006269;">check_circle</span> KI-Chat (begrenzte Fragen)</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#3a4644;"><span class="ms" style="font-size:20px; color:#006269;">check_circle</span> Alle Wissens-Artikel</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#3a4644;"><span class="ms" style="font-size:20px; color:#006269;">check_circle</span> Frist-Erinnerungen (Basis)</div>
+        </div>
+      </div>
+      <!-- Pro -->
+      <div style="position:relative; background:linear-gradient(165deg,#0a3b35,#04201d); color:#eafff7; border-radius:26px; padding:36px 32px; display:flex; flex-direction:column; box-shadow:0 40px 80px -34px rgba(0,98,105,.6); border:1px solid rgba(63,217,192,.25);">
+        <span style="position:absolute; top:22px; right:24px; background:linear-gradient(135deg,#ff9b6a,#fe7e4f); color:#fff; font-size:11px; font-weight:700; letter-spacing:.08em; padding:6px 13px; border-radius:999px;">EMPFOHLEN</span>
+        <div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:19px; margin-bottom:6px; color:#fff;">Pro</div>
+        <div style="font-size:14.5px; color:#9fc4bc; margin-bottom:22px;">Volle Kontrolle über deine Finanzen.</div>
+        <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:6px;">
+          <span style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:46px; letter-spacing:-.02em; color:#fff;"><span id="proPrice">9</span>&nbsp;€</span>
+          <span style="font-size:15px; color:#9fc4bc;">/ Monat</span>
+        </div>
+        <div id="proSub" style="font-size:13px; color:#7fb3a9; margin-bottom:26px; min-height:18px;">monatlich kündbar</div>
+        <a class="cp-hover-lift2" href="#" style="display:block; text-align:center; background:linear-gradient(135deg,#ff9b6a,#fe7e4f); color:#fff; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:15px; padding:14px; border-radius:14px; text-decoration:none; margin-bottom:28px; box-shadow:0 14px 30px rgba(254,126,79,.35); transition:transform .2s;">Pro starten</a>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> Alles aus Gratis</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> Steuer-Kalender mit allen Fristen</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> Einnahmen-Tracker &amp; Rücklagen</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> Rechnungs-Generator</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> KI-Chat unbegrenzt</div>
+          <div style="display:flex; gap:11px; font-size:15px; color:#dcefe8;"><span class="ms" style="font-size:20px; color:#3fd9c0;">check_circle</span> Zugang zum Steuerberater-Netzwerk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEUERBERATER NETZWERK ===== -->
+<section id="netzwerk" style="position:relative; background:#f8f9ff; color:#0b1c30; padding:clamp(72px,11vh,128px) clamp(20px,4vw,48px);">
+  <div id="netzwerkGrid" style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(36px,6vw,80px); align-items:center;">
+    <div>
+      <div style="font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#006269; font-weight:600; margin-bottom:14px;">Steuerberater-Netzwerk</div>
+      <h2 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(28px,4vw,44px); line-height:1.12; letter-spacing:-.025em; margin:0 0 18px;">Wenn's individuell wird, sind echte Profis da.</h2>
+      <p style="font-size:clamp(16px,1.3vw,19px); line-height:1.65; color:#4a5658; margin:0 0 26px;">Manche Fragen gehören in die Hände eines Menschen. CreatorPilot verbindet dich mit Steuerberaterinnen und Steuerberatern, die sich auf Creator spezialisiert haben – geprüft und auf deinen Fall abgestimmt.</p>
+      <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:30px;">
+        <div style="display:flex; gap:12px; align-items:flex-start;"><span class="ms" style="font-size:22px; color:#006269;">how_to_reg</span><span style="font-size:15.5px; color:#3a4644; line-height:1.5;">Handverlesen &amp; auf Creator-Themen spezialisiert</span></div>
+        <div style="display:flex; gap:12px; align-items:flex-start;"><span class="ms" style="font-size:22px; color:#006269;">forum</span><span style="font-size:15.5px; color:#3a4644; line-height:1.5;">Direkt aus der App heraus anfragen – mit deinem Kontext</span></div>
+        <div style="display:flex; gap:12px; align-items:flex-start;"><span class="ms" style="font-size:22px; color:#006269;">payments</span><span style="font-size:15.5px; color:#3a4644; line-height:1.5;">Transparente Preise, keine Überraschungen</span></div>
+      </div>
+      <a class="cp-hover-lift2" href="#" style="display:inline-flex; align-items:center; gap:8px; background:#006269; color:#fff; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:15px; padding:15px 28px; border-radius:999px; text-decoration:none; box-shadow:0 14px 30px rgba(0,98,105,.28); transition:transform .2s;">Berater finden <span class="ms" style="font-size:19px;">arrow_forward</span></a>
+    </div>
+    <div style="position:relative;">
+      <div style="background:#fff; border:1px solid #e9eef4; border-radius:26px; padding:28px; box-shadow:0 30px 60px -30px rgba(11,28,48,.22);">
+        <div style="display:flex; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid #eef2f6;">
+          <span style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#cfe9e2,#9fd3c8); display:flex; align-items:center; justify-content:center; color:#0a4a44; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:17px;">SM</span>
+          <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:16px;">StB. Sarah Mertens</div><div style="font-size:13px; color:#6b7878;">Influencer &amp; E-Commerce</div></div>
+          <span style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; color:#006269; background:#e0f3ee; padding:5px 10px; border-radius:999px;"><span class="ms" style="font-size:15px;">star</span>4,9</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid #eef2f6;">
+          <span style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#ffe0d2,#ffc3a8); display:flex; align-items:center; justify-content:center; color:#9a3d18; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:17px;">JK</span>
+          <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:16px;">StB. Jonas Krüger</div><div style="font-size:13px; color:#6b7878;">Streaming &amp; Gaming</div></div>
+          <span style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; color:#006269; background:#e0f3ee; padding:5px 10px; border-radius:999px;"><span class="ms" style="font-size:15px;">star</span>4,8</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; padding:14px 4px;">
+          <span style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#d6e4ff,#aec6f5); display:flex; align-items:center; justify-content:center; color:#234a8a; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:17px;">AL</span>
+          <div style="flex:1;"><div style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:16px;">StB. Aylin Demir</div><div style="font-size:13px; color:#6b7878;">Podcast &amp; Musik</div></div>
+          <span style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; color:#006269; background:#e0f3ee; padding:5px 10px; border-radius:999px;"><span class="ms" style="font-size:15px;">star</span>5,0</span>
+        </div>
+      </div>
+      <div style="position:absolute; bottom:-18px; right:-10px; background:#04201d; color:#eafff7; padding:14px 20px; border-radius:16px; box-shadow:0 18px 40px rgba(0,0,0,.25); display:flex; align-items:center; gap:10px;"><span class="ms" style="font-size:20px; color:#3fd9c0;">verified</span><span style="font-size:13.5px; font-weight:600;">Alle Berater geprüft</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="position:relative; background:#eef3f1; color:#0b1c30; padding:clamp(72px,11vh,128px) clamp(20px,4vw,48px);">
+  <div style="max-width:780px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:clamp(40px,5vh,60px);">
+      <div style="font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#006269; font-weight:600; margin-bottom:14px;">FAQ</div>
+      <h2 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:clamp(28px,4vw,46px); line-height:1.12; letter-spacing:-.025em; margin:0;">Häufige Fragen.</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Ersetzt CreatorPilot meinen Steuerberater?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">Nein. CreatorPilot ist ein Leitfaden und Software-Tool, das dir Struktur, Erinnerungen und verständliche Erklärungen gibt. Für verbindliche Beratung verbinden wir dich mit echten Steuerberatern aus unserem Netzwerk.</p></div>
+      </div>
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Ab wann muss ich ein Gewerbe anmelden?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">Sobald du mit deinen Inhalten regelmäßig Geld verdienen willst – unabhängig davon, wie viel anfangs reinkommt. CreatorPilot zeigt dir im Fahrplan genau, wann und wie du das erledigst.</p></div>
+      </div>
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Sind PR-Samples und geschenkte Produkte steuerpflichtig?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">In den meisten Fällen ja. Der KI-Chat erklärt dir den konkreten Fall verständlich und mit Quelle – und der Fahrplan hilft dir, das sauber zu dokumentieren.</p></div>
+      </div>
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Für welche Plattformen ist CreatorPilot geeignet?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">YouTube, Twitch, TikTok, Instagram, Podcasts, eigener Shop und mehr. In der Diagnose wählst du deine Einnahmequellen – dein Fahrplan passt sich entsprechend an.</p></div>
+      </div>
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Wie sicher sind meine Daten?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">Deine Daten werden DSGVO-konform und in Deutschland gehostet. Wir verkaufen keine Daten und du behältst jederzeit die Kontrolle über deine Informationen.</p></div>
+      </div>
+      <div data-faq style="background:#fff; border:1px solid #e3eae7; border-radius:18px; overflow:hidden;">
+        <button data-faq-q style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:none; border:none; padding:22px 24px; text-align:left; cursor:pointer; font-family:'Plus Jakarta Sans'; font-weight:600; font-size:clamp(16px,1.5vw,18px); color:#0b1c30;">Kann ich Pro monatlich kündigen?<span class="ms" data-faq-icon style="font-size:24px; color:#006269; transition:transform .3s; flex-shrink:0;">expand_more</span></button>
+        <div data-faq-a style="max-height:0; overflow:hidden; transition:max-height .35s ease;"><p style="margin:0; padding:0 24px 22px; font-size:15.5px; line-height:1.65; color:#4a5658;">Ja. Im monatlichen Tarif kannst du jederzeit zum Monatsende kündigen. Kein Abo-Stress, keine Mindestlaufzeit.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section style="position:relative; background:radial-gradient(900px 500px at 50% 0%, rgba(0,168,150,.2), transparent 60%), linear-gradient(180deg,#051a18,#04201d); color:#eafff7; padding:clamp(80px,13vh,150px) clamp(20px,4vw,48px); text-align:center; overflow:hidden;">
+  <div id="ctaParticles" style="position:absolute; inset:0; pointer-events:none;"></div>
+  <div style="position:relative; max-width:760px; margin:0 auto; z-index:2;">
+    <h2 style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:clamp(30px,5vw,56px); line-height:1.08; letter-spacing:-.025em; margin:0 0 22px;">Lass den Finanz-Dschungel<br>hinter dir.</h2>
+    <p style="font-size:clamp(16px,1.4vw,20px); line-height:1.6; color:#a8cbc3; margin:0 0 38px;">Beantworte ein paar Fragen und bekomme deinen persönlichen Fahrplan – kostenlos, in zwei Minuten.</p>
+    <a class="cp-hover-lift3" href="#pricing" style="display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,#ff9b6a,#fe7e4f); color:#fff; font-family:'Plus Jakarta Sans'; font-weight:700; font-size:17px; padding:18px 38px; border-radius:999px; text-decoration:none; box-shadow:0 18px 40px rgba(254,126,79,.42); transition:transform .25s;">Kostenlos starten <span class="ms" style="font-size:20px;">arrow_forward</span></a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:#03130f; color:#9fc4bc; padding:clamp(56px,8vh,88px) clamp(20px,4vw,48px) 36px;">
+  <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:clamp(28px,4vw,56px);">
+    <div>
+      <a href="#top" style="display:flex; align-items:center; gap:11px; text-decoration:none; margin-bottom:18px;">
+        <span style="width:32px; height:32px; border-radius:9px; background:linear-gradient(140deg,#00a896,#006269); display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:19px; color:#fff;">navigation</span></span>
+        <span style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:18px; color:#eafff6;">CreatorPilot</span>
+      </a>
+      <p style="font-size:14.5px; line-height:1.6; max-width:360px; margin:0 0 18px; color:#84aaa2;">Dein ruhiger Co-Pilot im Creator-Business. Wir machen Steuern und Bürokratie verständlich, damit du dich auf deinen Content konzentrieren kannst.</p>
+      <div style="display:flex; align-items:flex-start; gap:9px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:13px 15px; max-width:420px;">
+        <span class="ms" style="font-size:18px; color:#fe9b6a; flex-shrink:0;">info</span>
+        <span style="font-size:12.5px; line-height:1.5; color:#9fc4bc;"><strong style="color:#cde7e0;">Disclaimer:</strong> CreatorPilot ist ein Leitfaden und Software-Tool und ersetzt keine verbindliche steuerliche Beratung durch einen Steuerberater.</span>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14px; color:#dcefe8; margin:0 0 16px; letter-spacing:.02em;">Produkt</h4>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <a href="#how" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">So funktioniert's</a>
+        <a href="#why" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Warum CreatorPilot</a>
+        <a href="#pricing" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Preise</a>
+        <a href="#netzwerk" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Steuerberater-Netzwerk</a>
+        <a href="#faq" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">FAQ</a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-family:'Plus Jakarta Sans'; font-weight:700; font-size:14px; color:#dcefe8; margin:0 0 16px; letter-spacing:.02em;">Rechtliches</h4>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <a href="#" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Impressum</a>
+        <a href="#" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Datenschutz</a>
+        <a href="#" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">AGB</a>
+        <a href="#" style="font-size:14.5px; color:#9fc4bc; text-decoration:none;">Kontakt</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1180px; margin:clamp(36px,5vh,56px) auto 0; padding-top:26px; border-top:1px solid rgba(255,255,255,.07); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center;">
+    <span style="font-size:13px; color:#6f978f;">© 2026 CreatorPilot · Kein Ersatz für steuerliche Beratung.</span>
+    <div style="display:flex; gap:18px;">
+      <a href="#" style="font-size:13px; color:#9fc4bc; text-decoration:none;">Instagram</a>
+      <a href="#" style="font-size:13px; color:#9fc4bc; text-decoration:none;">TikTok</a>
+      <a href="#" style="font-size:13px; color:#9fc4bc; text-decoration:none;">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var navEl     = $('nav');
+  var seqEl     = $('how');
+  var seqStage  = $('seqStage');
+  var glow      = $('seqGlow');
+  var phone     = $('seqPhone');
+  var wrap      = $('seqPhoneWrap');
+  var rail      = $('rail');
+  var faqRoot   = $('faq');
+  var topEl     = $('top');
+
+  var screens = seqStage ? Array.prototype.slice.call(seqStage.querySelectorAll('[data-screen]')) : [];
+  var panels  = seqStage ? Array.prototype.slice.call(seqStage.querySelectorAll('[data-panel]'))  : [];
+  var dots    = rail ? Array.prototype.slice.call(rail.querySelectorAll('[data-dot] span')) : [];
+
+  var _scrolled = null, _step = -1, _ticking = false;
+
+  function isMobile(){ return window.innerWidth < 860; }
+
+  function spawnParticles(host, n){
+    if(!host) return;
+    host.innerHTML = '';
+    for(var i=0;i<n;i++){
+      var d = document.createElement('div');
+      var size = 2 + Math.random()*4;
+      d.style.cssText = 'position:absolute; width:'+size+'px; height:'+size+'px; border-radius:50%; background:rgba(63,217,192,'+(0.25+Math.random()*0.4)+'); left:'+(Math.random()*100)+'%; top:'+(Math.random()*100)+'%; filter:blur(.5px); animation:cp-drift '+(6+Math.random()*8)+'s linear '+(Math.random()*6)+'s infinite;';
+      host.appendChild(d);
+    }
+  }
+
+  function layout(){
+    var mobile = isMobile();
+    var w = window.innerWidth;
+    panels.forEach(function(el, i){
+      if(mobile){
+        el.style.left = '6%';
+        el.style.right = '6%';
+        el.style.top = 'auto';
+        el.style.bottom = '11%';
+        el.style.width = 'auto';
+        el.style.maxWidth = '460px';
+        el.style.margin = '0 auto';
+        el.style.textAlign = 'center';
+      } else {
+        var left = (i % 2 === 0);
+        el.style.bottom = 'auto';
+        el.style.top = '50%';
+        el.style.maxWidth = Math.min(380, w*0.3) + 'px';
+        el.style.width = 'auto';
+        el.style.margin = '0';
+        if(left){ el.style.left = 'clamp(28px,6vw,96px)'; el.style.right='auto'; el.style.textAlign='left'; }
+        else { el.style.right = 'clamp(28px,6vw,96px)'; el.style.left='auto'; el.style.textAlign='right'; }
+      }
+    });
+    if(rail){ rail.style.display = mobile ? 'none' : 'flex'; }
+  }
+
+  function applySequence(p){
+    var mobile = isMobile();
+    var steps = 5;
+    var step = Math.floor(p * steps);
+    if(step > 4) step = 4; if(step < 0) step = 0;
+
+    if(phone){
+      var sway = Math.sin(p * Math.PI * 2);
+      var rotY = (mobile ? 7 : 16) * sway;
+      var rotX = mobile ? 2 : (6 - p * 3);
+      var floatY = Math.sin(p * Math.PI * 4) * (mobile ? 6 : 13);
+      var scale = mobile ? 0.78 : 1;
+      phone.style.transform = 'translateY('+floatY+'px) rotateX('+rotX+'deg) rotateY('+rotY+'deg) scale('+scale+')';
+    }
+    if(wrap){ wrap.style.transform = mobile ? 'translate(-50%,-62%)' : 'translate(-50%,-50%)'; }
+
+    if(glow){
+      var g = Math.sin(p * Math.PI);
+      glow.style.transform = 'translate(-50%,-50%) scale('+(1 + g * 0.22)+')';
+      glow.style.opacity = (0.45 + g * 0.35).toFixed(3);
+    }
+
+    if(step !== _step){
+      _step = step;
+      screens.forEach(function(el, i){
+        el.style.opacity = i === step ? '1' : '0';
+        el.style.transform = i === step ? 'scale(1)' : 'scale(1.05)';
+      });
+      var mob = isMobile();
+      panels.forEach(function(el, i){
+        var active = i === step;
+        el.style.opacity = active ? '1' : '0';
+        el.style.pointerEvents = active ? 'auto' : 'none';
+        var dir = mob ? 0 : (i % 2 === 0 ? -26 : 26);
+        el.style.transform = active ? 'translateY(0) translateX(0)' : (mob ? 'translateY(22px)' : 'translateY(8px) translateX('+dir+'px)');
+      });
+      dots.forEach(function(sp, i){
+        var active = i === step;
+        sp.style.background = active ? '#3fd9c0' : 'rgba(255,255,255,.22)';
+        sp.style.boxShadow = active ? '0 0 12px rgba(63,217,192,.7)' : 'none';
+        sp.style.transform = active ? 'scale(1.35)' : 'scale(1)';
+      });
+    }
+  }
+
+  function update(){
+    var y = topEl ? -topEl.getBoundingClientRect().top : (window.scrollY || 0);
+    var scrolled = y > 60;
+    if(scrolled !== _scrolled){
+      _scrolled = scrolled;
+      if(navEl){
+        if(scrolled){
+          navEl.style.background = 'rgba(5,26,24,.82)';
+          navEl.style.backdropFilter = 'blur(14px)';
+          navEl.style.webkitBackdropFilter = 'blur(14px)';
+          navEl.style.boxShadow = '0 6px 30px rgba(0,0,0,.28)';
+        } else {
+          navEl.style.background = 'transparent';
+          navEl.style.backdropFilter = 'none';
+          navEl.style.webkitBackdropFilter = 'none';
+          navEl.style.boxShadow = 'none';
+        }
+      }
+    }
+    if(!seqEl) return;
+    var rect = seqEl.getBoundingClientRect();
+    var total = seqEl.offsetHeight - window.innerHeight;
+    var p = total > 0 ? (-rect.top) / total : 0;
+    p = Math.max(0, Math.min(1, p));
+    applySequence(p);
+  }
+
+  function setupFaq(){
+    if(!faqRoot) return;
+    faqRoot.querySelectorAll('[data-faq]').forEach(function(item){
+      var q = item.querySelector('[data-faq-q]');
+      var a = item.querySelector('[data-faq-a]');
+      var ic = item.querySelector('[data-faq-icon]');
+      q.addEventListener('click', function(){
+        var open = item.getAttribute('data-open') === '1';
+        faqRoot.querySelectorAll('[data-faq][data-open="1"]').forEach(function(other){
+          if(other !== item){
+            other.setAttribute('data-open','0');
+            other.querySelector('[data-faq-a]').style.maxHeight = '0px';
+            other.querySelector('[data-faq-icon]').style.transform = 'rotate(0deg)';
+            other.style.borderColor = '#e3eae7';
+          }
+        });
+        if(open){
+          item.setAttribute('data-open','0');
+          a.style.maxHeight = '0px';
+          ic.style.transform = 'rotate(0deg)';
+          item.style.borderColor = '#e3eae7';
+        } else {
+          item.setAttribute('data-open','1');
+          a.style.maxHeight = a.scrollHeight + 'px';
+          ic.style.transform = 'rotate(180deg)';
+          item.style.borderColor = '#bcd9d1';
+        }
+      });
+    });
+  }
+
+  function setupBilling(){
+    var btnMonthly = $('btnMonthly');
+    var btnYearly  = $('btnYearly');
+    var proPrice   = $('proPrice');
+    var proSub     = $('proSub');
+    if(!btnMonthly || !btnYearly) return;
+    function render(billing){
+      var monthly = billing === 'monthly';
+      btnMonthly.className = 'bill-btn ' + (monthly ? 'active' : 'idle');
+      btnYearly.className  = 'bill-btn ' + (monthly ? 'idle' : 'active');
+      if(proPrice){ proPrice.textContent = monthly ? '9' : '7'; }
+      if(proSub){ proSub.innerHTML = monthly ? 'monatlich kündbar' : 'jährlich abgerechnet (84&nbsp;€/Jahr) · spare 24&nbsp;€'; }
+    }
+    btnMonthly.addEventListener('click', function(){ render('monthly'); });
+    btnYearly.addEventListener('click', function(){ render('yearly'); });
+    render('monthly');
+  }
+
+  spawnParticles($('heroParticles'), 14);
+  spawnParticles($('seqParticles'), 18);
+  spawnParticles($('ctaParticles'), 10);
+
+  var onScroll = function(){
+    if(!_ticking){
+      _ticking = true;
+      requestAnimationFrame(function(){ update(); _ticking = false; });
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  document.addEventListener('scroll', onScroll, { passive:true, capture:true });
+  window.addEventListener('resize', function(){ layout(); update(); });
+
+  setupFaq();
+  setupBilling();
+  layout();
+  update();
+})();
+</script>
+
+</body>
+</html>
